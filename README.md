@@ -1,164 +1,211 @@
-# 💸 Mini Expense Tracker (MERN)
+# Mini Expense Tracker
 
-A modern, responsive full-stack expense tracker built with **MongoDB Atlas, Express.js, React.js, and Node.js**. Add, edit, search, and filter income & expense transactions while the app automatically calculates totals and current balance.
-
----
-
-## ✨ Features
-
-- Dashboard with animated summary cards (Income / Expense / Balance)
-- Add, edit, delete transactions with confirmation
-- Search by title; filter by type, category, priority, date range
-- Light & dark theme with smooth transitions
-- Responsive UI (mobile + desktop), card & table layouts
-- Loading / empty / error states everywhere
-- Toast notifications for every action
-- Sorted newest-first
-- Full server-side validation with `express-validator`
-- Clean MVC backend (models / routes / controllers / middleware / config)
+A full-stack MERN Expense Tracker application that helps users manage daily income and expense transactions with filtering, searching, updating, and balance calculation features.
 
 ---
 
-## 🛠 Tech Stack
+# Features
 
-| Layer    | Tech                                            |
-|----------|-------------------------------------------------|
-| Frontend | React 18, Vite, Tailwind CSS, Framer Motion, Axios, React Router, react-hot-toast, lucide-react |
-| Backend  | Node.js, Express, Mongoose, express-validator, dotenv, cors, morgan |
-| Database | MongoDB Atlas                                   |
+* Add income and expense transactions
+* Update existing transactions
+* Delete transactions
+* Search transactions by title
+* Filter by:
+
+  * Income/Expense
+  * Category
+  * Priority
+  * Date
+* Calculate:
+
+  * Total Income
+  * Total Expense
+  * Current Balance
+* Responsive UI for desktop and mobile
+* Smooth animations and transitions
+* Loading, empty, and error states
+* MongoDB Atlas persistent storage
+* Frontend and backend validation
+* REST API using Express.js
+* Toast notifications
+* Confirmation before delete
 
 ---
 
-## 📁 Folder Structure
+# Tech Stack
 
-```
+Frontend:
+
+* React.js
+* Tailwind CSS
+* Axios
+
+Backend:
+
+* Node.js
+* Express.js
+
+Database:
+
+* MongoDB Atlas
+* Mongoose
+
+---
+
+# Project Structure
+
 mini-expense-tracker/
-├── backend/
-│   ├── config/db.js
-│   ├── controllers/transactionController.js
-│   ├── middleware/{errorMiddleware,validateTransaction}.js
-│   ├── models/Transaction.js
-│   ├── routes/transactionRoutes.js
-│   ├── server.js
-│   ├── package.json
-│   └── .env.example
-└── frontend/
-    ├── src/
-    │   ├── components/   # Navbar, SummaryCards, TransactionForm, TransactionList, Filters, States
-    │   ├── pages/        # Dashboard, Transactions, AddTransaction, EditTransaction, NotFound
-    │   ├── context/      # ThemeContext
-    │   ├── hooks/        # useTransactions
-    │   ├── services/     # api.js (axios)
-    │   ├── utils/        # format.js
-    │   ├── App.jsx
-    │   ├── main.jsx
-    │   └── index.css
-    ├── index.html
-    ├── tailwind.config.js
-    ├── vite.config.js
-    ├── package.json
-    └── .env.example
-```
+
+├── client/
+
+├── server/
+
+├── screenshots/
+
+├── README.md
 
 ---
 
-## 🚀 Installation
+# Environment Variables
 
-### 1. Clone & install
+Create a `.env` file inside the `server` folder.
 
-```bash
-git clone <your-repo-url> mini-expense-tracker
-cd mini-expense-tracker
+Example:
 
-# Backend
-cd backend
-npm install
-cp .env.example .env   # then edit values
-
-# Frontend
-cd ../frontend
-npm install
-cp .env.example .env
-```
-
-### 2. MongoDB Atlas setup
-
-1. Create a free account at https://www.mongodb.com/atlas
-2. Create a new cluster (M0 free tier is fine)
-3. Database Access → Add a new user with password
-4. Network Access → Add IP `0.0.0.0/0` (or your IP)
-5. Cluster → **Connect** → **Drivers** → copy the connection string
-6. Paste it into `backend/.env` as `MONGO_URI`, replacing `<user>` / `<password>` and adding `/expense-tracker` before the `?`
-
-### 3. Environment variables
-
-**backend/.env**
-```
+```env
 PORT=5000
-MONGO_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/expense-tracker?retryWrites=true&w=majority
-NODE_ENV=development
-CLIENT_URL=http://localhost:5173
+MONGO_URI=your_mongodb_atlas_connection_string
 ```
 
-**frontend/.env**
-```
-VITE_API_URL=http://localhost:5000/api
-```
+---
 
-### 4. Run locally
+# Setup Instructions
+
+## 1. Clone Repository
 
 ```bash
-# Terminal 1 — backend
-cd backend
-npm run dev          # http://localhost:5000
+git clone https://github.com/YOUR_USERNAME/mini-expense-tracker.git
+```
 
-# Terminal 2 — frontend
-cd frontend
-npm run dev          # http://localhost:5173
+## 2. Open Project
+
+```bash
+cd mini-expense-tracker
 ```
 
 ---
 
-## 🔌 API Endpoints
+# Backend Setup
 
-Base URL: `http://localhost:5000/api`
+```bash
+cd server
+npm install
+npm start
+```
 
-| Method | Endpoint              | Description                           |
-|--------|-----------------------|---------------------------------------|
-| GET    | `/transactions`       | List all (supports `search`, `type`, `category`, `priority`, `status`, `startDate`, `endDate`) — returns data + totals |
-| GET    | `/transactions/:id`   | Get a single transaction              |
-| POST   | `/transactions`       | Create a transaction                  |
-| PUT    | `/transactions/:id`   | Update a transaction                  |
-| DELETE | `/transactions/:id`   | Delete a transaction                  |
+Server runs on:
 
-### Transaction shape
-
-```json
-{
-  "title": "Grocery shopping",
-  "description": "Weekly groceries",
-  "amount": 84.50,
-  "type": "expense",
-  "date": "2025-05-19",
-  "category": "Food",
-  "priority": "medium",
-  "status": "completed"
-}
+```bash
+http://localhost:5000
 ```
 
 ---
 
-## 🖼 Screenshots
+# Frontend Setup
 
-> _Add screenshots to a `/screenshots` folder and reference them here._
+Open new terminal:
 
-- `screenshots/dashboard.png` — Dashboard view
-- `screenshots/transactions.png` — Transactions list with filters
-- `screenshots/add.png` — Add / edit form
-- `screenshots/dark.png` — Dark mode
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Frontend runs on:
+
+```bash
+http://localhost:5173
+```
 
 ---
 
-## 📜 License
+# MongoDB Atlas Setup
 
-MIT — free to use and modify.
+1. Create account on MongoDB Atlas
+2. Create cluster
+3. Create database user
+4. Whitelist IP address
+5. Copy connection string
+6. Paste inside `.env`
+
+Example:
+
+```env
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/expenseTracker
+```
+
+---
+
+# API Endpoints
+
+| Method | Endpoint              | Description          |
+| ------ | --------------------- | -------------------- |
+| GET    | /api/transactions     | Get all transactions |
+| POST   | /api/transactions     | Create transaction   |
+| PUT    | /api/transactions/:id | Update transaction   |
+| DELETE | /api/transactions/:id | Delete transaction   |
+
+---
+
+# Validation
+
+Frontend and backend validation includes:
+
+* Empty title prevention
+* Invalid amount prevention
+* Required date validation
+* Proper transaction type validation
+
+---
+
+# Screenshots
+
+Add screenshots inside the `screenshots` folder.
+
+Example:
+
+* Dashboard
+* Add Transaction
+* Mobile View
+
+---
+
+# How AI Was Used
+
+AI tools were used for:
+
+* UI/UX design suggestions
+* MERN architecture planning
+* Debugging and error fixing
+* API structure guidance
+* Responsive design improvements
+* Animation and styling ideas
+* README documentation assistance
+
+The project logic, integration, testing, and final implementation were completed and customized manually.
+
+---
+
+# Future Improvements
+
+* Authentication system
+* Monthly analytics charts
+* Export transactions to PDF/Excel
+* User profile management
+* Dark/light mode toggle
+
+---
+
+# Author
+
+Ramchandra Choudhary
